@@ -21,7 +21,7 @@ export default function ResetPasswordPage() {
     }
 
     if (password !== confirm) {
-      setError('As senhas nao coincidem.');
+      setError('As senhas não coincidem.');
       return;
     }
 

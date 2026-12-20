@@ -283,7 +283,7 @@ export default function BooksPage() {
     return (
       <div className={styles.container}>
         <div className={styles.errorPage}>
-          <h2>Tabela de livros nao encontrada</h2>
+          <h2>Tabela de livros não encontrada</h2>
           <p>Execute o arquivo <code>supabase_books_setup.sql</code> no SQL Editor do Supabase para criar a tabela.</p>
           <button onClick={() => { setDbError(false); fetchBooks(); }} className={styles.retryBtn}>
             Tentar novamente

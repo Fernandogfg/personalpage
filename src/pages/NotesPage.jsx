@@ -325,7 +325,7 @@ export default function NotesPage() {
     return (
       <div className={styles.container}>
         <div className={styles.errorPage}>
-          <h2>Tabela de notas nao encontrada</h2>
+          <h2>Tabela de notas não encontrada</h2>
           <p>Execute o arquivo <code>supabase_notes_setup.sql</code> no SQL Editor do Supabase para criar a tabela.</p>
           <button onClick={() => { setDbError(false); fetchNotes(); }} className={styles.retryBtn}>
             Tentar novamente
