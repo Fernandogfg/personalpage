@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import styles from './SocialLinks.module.css';
 
 const socials = [
@@ -39,13 +40,15 @@ const socials = [
   },
 ];
 
-export default function SocialLinks() {
+export default function SocialLinks({ showLabels = false }) {
+  const { t } = useTranslation();
+
   const handleEmailClick = async (e) => {
     e.preventDefault();
     try {
       await navigator.clipboard.writeText('fernandofgfg10@gmail.com');
       const tooltip = document.createElement('div');
-      tooltip.textContent = 'Email copiado!';
+      tooltip.textContent = t('contact.email_copied');
       Object.assign(tooltip.style, {
         position: 'fixed', bottom: '2rem', left: '50%', transform: 'translateX(-50%)',
         background: '#00d4ff', color: '#0a0a1a', padding: '0.5rem 1rem',
@@ -59,7 +62,7 @@ export default function SocialLinks() {
   };
 
   return (
-    <div className={styles.links}>
+    <div className={`${styles.links} ${showLabels ? styles.labelled : ''}`}>
       {socials.map((social) => (
         <a
           key={social.name}
@@ -72,6 +75,7 @@ export default function SocialLinks() {
           onClick={social.name === 'Email' ? handleEmailClick : undefined}
         >
           {social.icon}
+          {showLabels && <span>{social.name === 'Email' ? t('contact.email_label') : social.name}</span>}
         </a>
       ))}
     </div>

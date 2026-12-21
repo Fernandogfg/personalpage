@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from '../Navbar/Navbar';
 import ParticleCanvas from '../ParticleCanvas/ParticleCanvas';
@@ -26,7 +27,7 @@ export default function Layout() {
               justifyContent: 'space-between',
               fontSize: '0.85rem',
             }}>
-              <span>{authError}. Solicite um novo link de recuperacao.</span>
+              <span>{authError}. Solicite um novo link de recuperação.</span>
               <button
                 onClick={clearAuthError}
                 style={{
@@ -42,7 +43,9 @@ export default function Layout() {
               </button>
             </div>
           )}
-          <Outlet />
+          <Suspense fallback={<div style={{ minHeight: '80vh' }} />}>
+            <Outlet />
+          </Suspense>
         </main>
         <Footer />
       </div>

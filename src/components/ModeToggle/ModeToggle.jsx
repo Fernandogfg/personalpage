@@ -18,7 +18,7 @@ export default function ModeToggle() {
       type="button"
       className={styles.toggle}
       onClick={handleToggle}
-      aria-label={isClient ? 'Switch to recruiter view' : 'Switch to client view'}
+      aria-label={isClient ? t('a11y.to_recruiter') : t('a11y.to_client')}
     >
       <span className={`${styles.label} ${isClient ? styles.activeLabel : ''}`}>
         {t('mode_toggle.clients')}

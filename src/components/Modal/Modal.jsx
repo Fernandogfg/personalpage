@@ -1,8 +1,12 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Modal.module.css';
 
 export default function Modal({ isOpen, onClose, children }) {
+  const { t } = useTranslation();
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
@@ -17,7 +21,7 @@ export default function Modal({ isOpen, onClose, children }) {
     }
   }, [isOpen, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -29,17 +33,20 @@ export default function Modal({ isOpen, onClose, children }) {
         >
           <motion.div
             className={styles.content}
+            role="dialog"
+            aria-modal="true"
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.3 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <button className={styles.close} onClick={onClose}>✕</button>
+            <button className={styles.close} onClick={onClose} aria-label={t('a11y.close')}>✕</button>
             {children}
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

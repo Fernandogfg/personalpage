@@ -397,7 +397,7 @@ export default function BooksPage() {
                     <button
                       className={styles.queueBadge}
                       onClick={(e) => { e.stopPropagation(); addToQueue(book.id); }}
-                      title="Adicionar a fila de leitura"
+                      title="Adicionar à fila de leitura"
                     >
                       + Fila
                     </button>
@@ -475,7 +475,7 @@ export default function BooksPage() {
                     value={searchQuery}
                     onChange={e => handleSearchInput(e.target.value)}
                     className={styles.searchInput}
-                    placeholder="Buscar livro por titulo ou autor..."
+                    placeholder="Buscar livro por título ou autor..."
                   />
                 </div>
                 <div className={styles.searchResults}>

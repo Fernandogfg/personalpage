@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import styles from './FloatingContactButton.module.css';
 
 export default function FloatingContactButton({ href = '#contact' }) {
+  const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export default function FloatingContactButton({ href = '#contact' }) {
         <motion.button
           className={styles.fab}
           onClick={handleClick}
-          aria-label="Ir para contato"
+          aria-label={t('contact.go_to')}
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}

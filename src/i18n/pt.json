@@ -1,80 +1,111 @@
 {
-  "nav": {
-    "clients": "Clientes",
-    "recruiters": "Recrutadores"
-  },
   "mode_toggle": {
     "clients": "Clientes",
     "recruiters": "Recrutadores"
   },
-  "hero": {
-    "greeting": "Olá, eu sou",
-    "name": "Fernando Gabriel",
-    "roles": ["Desenvolvedor Full Stack", "Experiência em Frontend", "Experiência em Backend"],
-    "cta_projects": "Ver Projetos",
-    "cta_cv": "Baixar CV"
-  },
   "about": {
     "title": "Sobre Mim",
     "subtitle": "Minha jornada na tecnologia",
-    "description": "Desenvolvedor Full Stack Junior com experiência em frontend e backend. Trabalho com React, Java, Node.js, Firebase, Supabase e bancos relacionais. Cursando Ciência da Computação na Estácio de Sá, com vivência internacional no Canadá e formação intensiva Full Stack (810h) pela Mach1.",
+    "description": "Desenvolvedor Full Stack Júnior, formado em Ciência da Computação pela Estácio de Sá. Trabalho com React, TypeScript, Node.js, Supabase e PostgreSQL em projetos que estão no ar, de um SaaS para clínicas a um e-commerce. Estudei em Vancouver, no Canadá, e fiz a formação intensiva Full Stack da Mach1 (810h).",
     "location": "Campo Grande, MS",
-    "education": "Ciência da Computação",
-    "languages": "Português & Inglês",
+    "education": "Formado em Ciência da Computação",
+    "languages": "Português e inglês fluente",
     "timeline": {
-      "2017a": { "title": "Vancouver, Canadá", "desc": "Diploma de Negócios e Inglês Avançado na LCC" },
-      "2017b": { "title": "Engenharia Ambiental", "desc": "Início na UFMS — base analítica e resolução de problemas" },
-      "2022": { "title": "Ciência da Computação", "desc": "Início do bacharelado na Universidade Estácio de Sá" },
-      "2022b": { "title": "Full Stack Mach1", "desc": "Formação intensiva em desenvolvimento web Full Stack (810h)" },
-      "now": { "title": "Dev Full Stack Jr.", "desc": "Construindo o futuro, uma linha de código por vez" }
+      "2017a": {
+        "title": "Vancouver, Canadá",
+        "desc": "Business Diploma e Inglês Avançado na ISS Language & Career College of BC (LCC)"
+      },
+      "2017b": {
+        "title": "Engenharia Ambiental",
+        "desc": "Início na UFMS — base analítica e resolução de problemas"
+      },
+      "2022": {
+        "title": "Ciência da Computação",
+        "desc": "Início do bacharelado na Universidade Estácio de Sá"
+      },
+      "2022b": {
+        "title": "Full Stack Mach1",
+        "desc": "Formação intensiva em desenvolvimento web Full Stack (810h), concluída em 2023"
+      },
+      "2026": {
+        "title": "Bacharel em Ciência da Computação",
+        "desc": "Curso concluído na Universidade Estácio de Sá"
+      },
+      "now": {
+        "title": "Dev Full Stack Júnior",
+        "desc": "Desenvolvendo o Harmonify e projetos para clientes, em busca de uma vaga na área"
+      }
     }
   },
   "skills": {
-    "title": "Skills",
-    "subtitle": "Tecnologias que domino",
+    "title": "Habilidades",
+    "subtitle": "Cada tecnologia e onde eu usei de verdade",
     "frontend": "Frontend",
     "backend": "Backend",
-    "tools": "Ferramentas"
+    "tools": "Ferramentas",
+    "filter_label": "Escolha um projeto para ver o que usei nele",
+    "all": "Todas",
+    "no_project": "Fora destes projetos"
   },
   "projects": {
     "title": "Projetos",
     "subtitle": "O que tenho construído",
     "filter_all": "Todos",
     "filter_frontend": "Frontend",
-    "filter_backend": "Backend",
     "filter_fullstack": "Full Stack",
     "view_code": "Código",
-    "view_demo": "Demo"
+    "view_demo": "Ver site",
+    "view_case": "Ler a história"
   },
   "certificates": {
     "title": "Certificados",
     "subtitle": "Formações e conquistas",
     "items": {
-      "fisk": { "title": "Inglês Teens Advanced — Fisk", "desc": "Curso completo de inglês, Campo Grande-MS (2010–2015)", "duration": "~5 anos" },
-      "lcc_english": { "title": "Inglês Avançado — LCC Vancouver", "desc": "Intensive English Certificate — IE7 Advanced, 100h", "duration": "100h (2017)" },
-      "lcc_business": { "title": "Diploma de Negócios — LCC Vancouver", "desc": "Business Diploma Program — Fundamental Level, nota 85.35", "duration": "100h (2017)" },
-      "senac": { "title": "Microsoft Office — SENAC", "desc": "Campo Grande, MS", "duration": "Completo" },
-      "kumon": { "title": "Português — Kumon", "desc": "Aluno adiantado, estágio L 100 — Bronze", "duration": "2016" },
-      "mach1": { "title": "Front-End Expert — Mach1", "desc": "Trilha Dev FullStack: HTML, CSS, JavaScript, React.js, Git e mais — 810h", "duration": "810h (2022–2023)" }
-    }
+      "mach1": {
+        "title": "Front-End Expert — Mach1",
+        "desc": "Trilha Dev FullStack (810h): HTML, CSS, JavaScript, orientação a objetos, React.js e Git",
+        "duration": "Out 2022 – Jul 2023"
+      },
+      "lcc_english": {
+        "title": "Inglês Avançado — LCC",
+        "desc": "Intensive English Certificate, nível IE7 Advanced (100h). ISS Language & Career College of BC, Vancouver",
+        "duration": "Fev 2017"
+      },
+      "lcc_business": {
+        "title": "Business Diploma — LCC",
+        "desc": "Fundamental Level (100h), nota final 85,35. ISS Language & Career College of BC, Vancouver",
+        "duration": "Jan – Fev 2017"
+      },
+      "fisk": {
+        "title": "Inglês — Fisk",
+        "desc": "Curso Teens Advanced, Campo Grande, MS",
+        "duration": "Ago 2010 – Dez 2014"
+      }
+    },
+    "view_full": "Ver em tamanho completo",
+    "duration_label": "Período:",
+    "open": "Ver certificado"
   },
   "contact": {
     "title": "Contato",
     "subtitle": "Vamos conversar?",
     "name_label": "Nome",
-    "email_label": "Email",
+    "email_label": "E-mail",
     "message_label": "Mensagem",
     "send": "Enviar Mensagem",
     "sending": "Enviando...",
     "success": "Mensagem enviada com sucesso! Entrarei em contato em breve.",
-    "error": "Erro ao enviar. Tente novamente ou entre em contato por email.",
+    "error": "Erro ao enviar. Tente novamente ou entre em contato por e-mail.",
     "name_placeholder": "Seu nome",
     "email_placeholder": "seu@email.com",
-    "message_placeholder": "Sua mensagem..."
+    "message_placeholder": "Sua mensagem...",
+    "email_copied": "E-mail copiado!",
+    "go_to": "Ir para contato"
   },
   "footer": {
     "made_with": "Feito com",
-    "by": "por Fernando Gabriel"
+    "by": "por Fernando Gabriel",
+    "private": "Área restrita"
   },
   "client_hero": {
     "headline": "Transformo suas ideias em soluções digitais",
@@ -86,7 +117,7 @@
     "subtitle": "O que posso fazer por você",
     "items": {
       "websites": {
-        "title": "Sites & Landing Pages",
+        "title": "Sites e Landing Pages",
         "desc": "Sites modernos, responsivos e otimizados para conversão"
       },
       "webapps": {
@@ -94,27 +125,115 @@
         "desc": "Sistemas web completos com frontend e backend integrados"
       },
       "apis": {
-        "title": "APIs & Backend",
+        "title": "APIs e Backend",
         "desc": "APIs RESTful robustas e escaláveis para seu negócio"
       },
       "maintenance": {
-        "title": "Manutenção & Suporte",
+        "title": "Manutenção e Suporte",
         "desc": "Atualizações, correções e melhorias contínuas no seu projeto"
       }
     }
   },
   "client_contact": {
     "title": "Vamos Trabalhar Juntos?",
-    "subtitle": "Conte-me sobre seu projeto",
+    "subtitle": "Conte-me sobre o seu projeto",
     "project_label": "Descreva seu projeto",
     "project_placeholder": "Conte sobre o que você precisa...",
     "budget_label": "Orçamento estimado",
-    "budget_placeholder": "Ex: R$ 2.000 - R$ 5.000"
+    "budget_placeholder": "Ex.: R$ 2.000 a R$ 5.000"
   },
   "recruiter_hero": {
     "greeting": "Olá, eu sou",
     "name": "Fernando Gabriel",
-    "roles": ["Desenvolvedor Full Stack", "Experiência em Frontend", "Experiência em Backend"],
-    "cta_cv": "Baixar CV"
+    "roles": [
+      "Desenvolvedor Full Stack",
+      "React e TypeScript",
+      "Node.js e PostgreSQL"
+    ],
+    "cta_cv": "Baixar currículo",
+    "cta_projects": "Ver projetos"
+  },
+  "recruiter_contact": {
+    "title": "Vamos conversar?",
+    "subtitle": "Estou em busca de uma vaga de desenvolvedor. Pode me chamar por onde for melhor para você."
+  },
+  "a11y": {
+    "to_recruiter": "Mudar para a versão para recrutadores",
+    "to_client": "Mudar para a versão para clientes",
+    "language": "Mudar idioma para inglês",
+    "dashboard": "Abrir painel",
+    "close": "Fechar"
+  },
+  "not_found": {
+    "title": "Página não encontrada",
+    "text": "Esse endereço não existe ou mudou de lugar.",
+    "cta": "Voltar ao início"
+  },
+  "case_harmonify": {
+    "back": "Voltar aos projetos",
+    "lead": "Um sistema de gestão para clínicas de estética, saúde e bem-estar, feito em equipe e no ar em harmonify.com.br.",
+    "visit": "Abrir o Harmonify",
+    "facts": [
+      {
+        "label": "Meu papel",
+        "value": "Desenvolvedor Full Stack"
+      },
+      {
+        "label": "Período",
+        "value": "Desde fevereiro de 2026"
+      },
+      {
+        "label": "Contribuição",
+        "value": "Mais de 440 commits"
+      }
+    ],
+    "problem_title": "O problema",
+    "problem": "A rotina de uma clínica passa por agenda, ficha do paciente, estoque, comissões e cobrança. Quando cada parte fica em um lugar, sobra retrabalho e falta informação na hora do atendimento. O Harmonify reúne tudo em um sistema só, e cada clínica usa com a própria marca.",
+    "built_title": "O que eu desenvolvi",
+    "built": [
+      {
+        "title": "Agendamento online",
+        "text": "Cálculo dos horários livres com intervalo e folga entre atendimentos, e um fluxo em que o paciente escolhe primeiro o serviço e depois o profissional."
+      },
+      {
+        "title": "Confirmação sem login",
+        "text": "O paciente confirma ou cancela pelo link do e-mail. Cada agendamento tem um código próprio, e a agenda da clínica mostra a resposta."
+      },
+      {
+        "title": "Anamnese digital",
+        "text": "Ficha de saúde ligada ao agendamento, com uso confortável no celular."
+      },
+      {
+        "title": "Comissões e equipe",
+        "text": "Fechamento de comissões com histórico e opção de desfazer, convites de equipe e uma tela para cada profissional ver as próprias comissões."
+      }
+    ],
+    "hard_title": "A parte difícil: lembretes por WhatsApp",
+    "hard_intro": "Um dia antes da consulta, o paciente recebe uma mensagem com botões para confirmar, remarcar ou cancelar, e a resposta atualiza a agenda. Parece simples, mas depende de um serviço externo que pode falhar, e cada envio consome crédito da clínica.",
+    "hard": [
+      {
+        "title": "Um serviço separado, com fila",
+        "text": "Criei um serviço em Node.js e TypeScript que agenda os envios com BullMQ e Redis, sem pesar no sistema principal."
+      },
+      {
+        "title": "Nada de mensagem repetida",
+        "text": "O número do agendamento identifica a tarefa na fila, então o mesmo lembrete não entra duas vezes."
+      },
+      {
+        "title": "Preparado para falhas",
+        "text": "Limite de tempo nas chamadas externas, novas tentativas com espera crescente e registro do que falhou para análise."
+      },
+      {
+        "title": "Consentimento e saída fácil",
+        "text": "O paciente autoriza as mensagens e pode parar de receber quando quiser, como pede a LGPD."
+      },
+      {
+        "title": "Créditos via PIX",
+        "text": "A clínica recarrega os envios por PIX, com o Mercado Pago."
+      }
+    ],
+    "next_title": "Depois da migração",
+    "next": "Em junho de 2026, a equipe trocou o banco de dados de Firebase para Supabase (PostgreSQL). Depois da virada, trabalhei nos convites de equipe, nas permissões, nos serviços e nos agendamentos sobre a base nova.",
+    "stack_title": "Tecnologias"
   }
 }

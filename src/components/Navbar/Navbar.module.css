@@ -55,3 +55,17 @@
   background: rgba(0, 212, 255, 0.08);
   border-color: var(--color-accent);
 }
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .rightSection {
+    gap: 0.5rem;
+  }
+
+  .loginBtn {
+    padding: 0.4rem 0.5rem;
+  }
+}

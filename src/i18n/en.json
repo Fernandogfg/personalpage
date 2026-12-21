@@ -1,62 +1,90 @@
 {
-  "nav": {
-    "clients": "Clients",
-    "recruiters": "Recruiters"
-  },
   "mode_toggle": {
     "clients": "Clients",
     "recruiters": "Recruiters"
   },
-  "hero": {
-    "greeting": "Hi, I'm",
-    "name": "Fernando Gabriel",
-    "roles": ["Full Stack Developer", "Frontend Experience", "Backend Experience"],
-    "cta_projects": "View Projects",
-    "cta_cv": "Download CV"
-  },
   "about": {
     "title": "About Me",
     "subtitle": "My journey in technology",
-    "description": "Junior Full Stack Developer with frontend and backend experience. I work with React, Java, Node.js, Firebase, Supabase, and relational databases. Currently pursuing a Computer Science degree at Estácio de Sá University, with international experience in Canada (Business Diploma & Advanced English) and 810h of intensive Full Stack training at Mach1.",
+    "description": "Junior Full Stack Developer with a Computer Science degree from Estácio de Sá University. I work with React, TypeScript, Node.js, Supabase and PostgreSQL on projects that are live, from a SaaS for clinics to an e-commerce store. I studied in Vancouver, Canada, and completed Mach1's intensive Full Stack program (810h).",
     "location": "Campo Grande, MS",
-    "education": "Computer Science",
-    "languages": "Portuguese & English",
+    "education": "B.S. in Computer Science",
+    "languages": "Portuguese and fluent English",
     "timeline": {
-      "2017a": { "title": "Vancouver, Canada", "desc": "Business Diploma and Advanced English at LCC" },
-      "2017b": { "title": "Environmental Engineering", "desc": "Started at UFMS — analytical foundation and problem-solving" },
-      "2022": { "title": "Computer Science", "desc": "Started BS degree at Estácio de Sá University" },
-      "2022b": { "title": "Full Stack Mach1", "desc": "Intensive Full Stack web development training (810h)" },
-      "now": { "title": "Jr. Full Stack Dev", "desc": "Building the future, one line of code at a time" }
+      "2017a": {
+        "title": "Vancouver, Canada",
+        "desc": "Business Diploma and Advanced English at ISS Language & Career College of BC (LCC)"
+      },
+      "2017b": {
+        "title": "Environmental Engineering",
+        "desc": "Started at UFMS — analytical foundation and problem-solving"
+      },
+      "2022": {
+        "title": "Computer Science",
+        "desc": "Started my bachelor's degree at Estácio de Sá University"
+      },
+      "2022b": {
+        "title": "Full Stack Mach1",
+        "desc": "Intensive Full Stack web development program (810h), completed in 2023"
+      },
+      "2026": {
+        "title": "Computer Science graduate",
+        "desc": "Completed my degree at Estácio de Sá University"
+      },
+      "now": {
+        "title": "Junior Full Stack Developer",
+        "desc": "Building Harmonify and client projects while looking for my next role"
+      }
     }
   },
   "skills": {
     "title": "Skills",
-    "subtitle": "Technologies I work with",
+    "subtitle": "Each technology, and where I actually used it",
     "frontend": "Frontend",
     "backend": "Backend",
-    "tools": "Tools"
+    "tools": "Tools",
+    "filter_label": "Pick a project to see what I used in it",
+    "all": "All",
+    "no_project": "Outside these projects"
   },
   "projects": {
     "title": "Projects",
     "subtitle": "What I've been building",
     "filter_all": "All",
     "filter_frontend": "Frontend",
-    "filter_backend": "Backend",
     "filter_fullstack": "Full Stack",
     "view_code": "Code",
-    "view_demo": "Demo"
+    "view_demo": "Visit site",
+    "view_case": "Read the story"
   },
   "certificates": {
     "title": "Certificates",
     "subtitle": "Education & achievements",
     "items": {
-      "fisk": { "title": "Teens Advanced English — Fisk", "desc": "Full English course, Campo Grande-MS (2010–2015)", "duration": "~5 years" },
-      "lcc_english": { "title": "Advanced English — LCC Vancouver", "desc": "Intensive English Certificate — IE7 Advanced, 100h", "duration": "100h (2017)" },
-      "lcc_business": { "title": "Business Diploma — LCC Vancouver", "desc": "Business Diploma Program — Fundamental Level, grade 85.35", "duration": "100h (2017)" },
-      "senac": { "title": "Microsoft Office — SENAC", "desc": "Campo Grande, MS", "duration": "Complete" },
-      "kumon": { "title": "Portuguese — Kumon", "desc": "Advanced student, stage L 100 — Bronze", "duration": "2016" },
-      "mach1": { "title": "Front-End Expert — Mach1", "desc": "FullStack Dev Track: HTML, CSS, JavaScript, React.js, Git and more — 810h", "duration": "810h (2022–2023)" }
-    }
+      "mach1": {
+        "title": "Front-End Expert — Mach1",
+        "desc": "FullStack Dev Track (810h): HTML, CSS, JavaScript, object-oriented programming, React.js and Git",
+        "duration": "Oct 2022 – Jul 2023"
+      },
+      "lcc_english": {
+        "title": "Advanced English — LCC",
+        "desc": "Intensive English Certificate, IE7 Advanced level (100h). ISS Language & Career College of BC, Vancouver",
+        "duration": "Feb 2017"
+      },
+      "lcc_business": {
+        "title": "Business Diploma — LCC",
+        "desc": "Fundamental Level (100h), final grade 85.35. ISS Language & Career College of BC, Vancouver",
+        "duration": "Jan – Feb 2017"
+      },
+      "fisk": {
+        "title": "English — Fisk",
+        "desc": "Teens Advanced course, Campo Grande, Brazil",
+        "duration": "Aug 2010 – Dec 2014"
+      }
+    },
+    "view_full": "View full size",
+    "duration_label": "Period:",
+    "open": "View certificate"
   },
   "contact": {
     "title": "Contact",
@@ -70,11 +98,14 @@
     "error": "Failed to send. Please try again or contact me by email.",
     "name_placeholder": "Your name",
     "email_placeholder": "your@email.com",
-    "message_placeholder": "Your message..."
+    "message_placeholder": "Your message...",
+    "email_copied": "Email copied!",
+    "go_to": "Go to contact"
   },
   "footer": {
     "made_with": "Made with",
-    "by": "by Fernando Gabriel"
+    "by": "by Fernando Gabriel",
+    "private": "Private area"
   },
   "client_hero": {
     "headline": "Turning your ideas into digital solutions",
@@ -109,12 +140,100 @@
     "project_label": "Describe your project",
     "project_placeholder": "Tell me what you need...",
     "budget_label": "Estimated budget",
-    "budget_placeholder": "Ex: $500 - $2,000"
+    "budget_placeholder": "E.g. $500 – $2,000"
   },
   "recruiter_hero": {
     "greeting": "Hi, I'm",
     "name": "Fernando Gabriel",
-    "roles": ["Full Stack Developer", "Frontend Experience", "Backend Experience"],
-    "cta_cv": "Download CV"
+    "roles": [
+      "Full Stack Developer",
+      "React and TypeScript",
+      "Node.js and PostgreSQL"
+    ],
+    "cta_cv": "Download résumé",
+    "cta_projects": "View projects"
+  },
+  "recruiter_contact": {
+    "title": "Let's talk?",
+    "subtitle": "I'm looking for a developer role. Reach out whichever way suits you best."
+  },
+  "a11y": {
+    "to_recruiter": "Switch to recruiter view",
+    "to_client": "Switch to client view",
+    "language": "Switch language to Portuguese",
+    "dashboard": "Open dashboard",
+    "close": "Close"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "This address doesn't exist or has moved.",
+    "cta": "Back to home"
+  },
+  "case_harmonify": {
+    "back": "Back to projects",
+    "lead": "A management system for aesthetics, health and wellness clinics, built as a team and live at harmonify.com.br.",
+    "visit": "Open Harmonify",
+    "facts": [
+      {
+        "label": "My role",
+        "value": "Full Stack Developer"
+      },
+      {
+        "label": "Period",
+        "value": "Since February 2026"
+      },
+      {
+        "label": "Contribution",
+        "value": "440+ commits"
+      }
+    ],
+    "problem_title": "The problem",
+    "problem": "Running a clinic means juggling appointments, patient forms, inventory, commissions and billing. When each of those lives in a different place, work gets repeated and information goes missing right when it's needed. Harmonify brings it all into one system, and each clinic uses it under its own brand.",
+    "built_title": "What I built",
+    "built": [
+      {
+        "title": "Online booking",
+        "text": "Free-slot calculation with intervals and buffers between appointments, plus a flow where patients pick the service first and then the professional."
+      },
+      {
+        "title": "Confirmation without a login",
+        "text": "Patients confirm or cancel from a link in the email. Each appointment has its own token, and the clinic's schedule shows the answer."
+      },
+      {
+        "title": "Digital intake forms",
+        "text": "Health forms linked to the appointment, comfortable to fill in on a phone."
+      },
+      {
+        "title": "Commissions and staff",
+        "text": "Commission closing with history and undo, staff invitations, and a screen where each professional sees their own commissions."
+      }
+    ],
+    "hard_title": "The hard part: WhatsApp reminders",
+    "hard_intro": "The day before an appointment, the patient gets a message with buttons to confirm, reschedule or cancel, and the answer updates the schedule. It sounds simple, but it depends on an external service that can fail, and every message uses up the clinic's credits.",
+    "hard": [
+      {
+        "title": "A separate service with a queue",
+        "text": "I built a Node.js and TypeScript service that schedules messages with BullMQ and Redis, without weighing down the main system."
+      },
+      {
+        "title": "No duplicate messages",
+        "text": "The appointment ID identifies the job in the queue, so the same reminder can't be added twice."
+      },
+      {
+        "title": "Ready for failures",
+        "text": "Timeouts on external calls, retries with increasing delays, and a record of whatever failed for later analysis."
+      },
+      {
+        "title": "Consent and an easy way out",
+        "text": "Patients opt in to messages and can stop them at any time, in line with LGPD, Brazil's data protection law."
+      },
+      {
+        "title": "Credits via PIX",
+        "text": "Clinics top up their message credits via PIX, Brazil's instant payment system, through Mercado Pago."
+      }
+    ],
+    "next_title": "After the migration",
+    "next": "In June 2026, the team moved the database from Firebase to Supabase (PostgreSQL). After the switch, I worked on staff invitations, permissions, services and appointments on top of the new database.",
+    "stack_title": "Technologies"
   }
 }

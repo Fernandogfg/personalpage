@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useMotionTemplate } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import Modal from '../Modal/Modal';
 import styles from './CertificateCard.module.css';
 
@@ -7,6 +8,7 @@ const TILT_MAX = 14;
 const springConfig = { stiffness: 150, damping: 18 };
 
 export default function CertificateCard({ title, description, duration, icon, file, delay = 0 }) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef(null);
 
@@ -46,6 +48,14 @@ export default function CertificateCard({ title, description, duration, icon, fi
           onMouseMove={onMove}
           onMouseLeave={reset}
           onClick={() => setIsOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setIsOpen(true);
+            }
+          }}
+          role="button"
+          tabIndex={0}
         >
           <div className={styles.cardContent} style={{ transform: 'translateZ(30px)' }}>
             <div className={styles.iconArea}>
@@ -65,24 +75,20 @@ export default function CertificateCard({ title, description, duration, icon, fi
           <h2 className={styles.modalTitle}>{title}</h2>
           <p className={styles.modalDesc}>{description}</p>
           <div className={styles.modalDuration}>
-            <span className={styles.durationLabel}>Duração:</span>
+            <span className={styles.durationLabel}>{t('certificates.duration_label')}</span>
             <span className={styles.durationValue}>{duration}</span>
           </div>
           {file && file.match(/\.(jpg|jpeg|png|webp)$/i) ? (
             <>
               <img src={file} alt={title} className={styles.certImage} />
               <a href={file} target="_blank" rel="noopener noreferrer" className={styles.viewLink}>
-                🔍 Ver em tamanho completo
+                🔍 {t('certificates.view_full')}
               </a>
             </>
-          ) : file ? (
+          ) : file && (
             <a href={file} target="_blank" rel="noopener noreferrer" className={styles.viewLink}>
-              📄 Ver certificado
+              📄 {t('certificates.open')}
             </a>
-          ) : (
-            <p className={styles.modalPlaceholder}>
-              Certificado ainda não digitalizado
-            </p>
           )}
         </div>
       </Modal>

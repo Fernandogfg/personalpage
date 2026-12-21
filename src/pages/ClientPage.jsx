@@ -77,7 +77,6 @@ function ProjectsSection() {
   const filters = [
     { key: 'all', label: t('projects.filter_all') },
     { key: 'frontend', label: t('projects.filter_frontend') },
-    { key: 'backend', label: t('projects.filter_backend') },
     { key: 'fullstack', label: t('projects.filter_fullstack') },
   ];
 
@@ -195,28 +194,28 @@ function ClientContact() {
             transition={{ duration: 0.6 }}
           >
             <div className={styles.field}>
-              <label className={styles.label}>{t('contact.name_label')}</label>
-              <input type="text" name="name" value={form.name} onChange={handleChange}
+              <label htmlFor="contact-name" className={styles.label}>{t('contact.name_label')}</label>
+              <input type="text" id="contact-name" name="name" value={form.name} onChange={handleChange}
                 placeholder={t('contact.name_placeholder')} className={styles.input} required />
             </div>
             <div className={styles.field}>
-              <label className={styles.label}>{t('contact.email_label')}</label>
-              <input type="email" name="email" value={form.email} onChange={handleChange}
+              <label htmlFor="contact-email" className={styles.label}>{t('contact.email_label')}</label>
+              <input type="email" id="contact-email" name="email" value={form.email} onChange={handleChange}
                 placeholder={t('contact.email_placeholder')} className={styles.input} required />
             </div>
             <div className={styles.field}>
-              <label className={styles.label}>{t('client_contact.project_label')}</label>
-              <textarea name="project" value={form.project} onChange={handleChange}
+              <label htmlFor="contact-project" className={styles.label}>{t('client_contact.project_label')}</label>
+              <textarea id="contact-project" name="project" value={form.project} onChange={handleChange}
                 placeholder={t('client_contact.project_placeholder')} className={styles.textarea} rows={3} required />
             </div>
             <div className={styles.field}>
-              <label className={styles.label}>{t('client_contact.budget_label')}</label>
-              <input type="text" name="budget" value={form.budget} onChange={handleChange}
+              <label htmlFor="contact-budget" className={styles.label}>{t('client_contact.budget_label')}</label>
+              <input type="text" id="contact-budget" name="budget" value={form.budget} onChange={handleChange}
                 placeholder={t('client_contact.budget_placeholder')} className={styles.input} />
             </div>
             <div className={styles.field}>
-              <label className={styles.label}>{t('contact.message_label')}</label>
-              <textarea name="message" value={form.message} onChange={handleChange}
+              <label htmlFor="contact-message" className={styles.label}>{t('contact.message_label')}</label>
+              <textarea id="contact-message" name="message" value={form.message} onChange={handleChange}
                 placeholder={t('contact.message_placeholder')} className={styles.textarea} rows={4} />
             </div>
             <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>

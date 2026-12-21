@@ -265,3 +265,39 @@
     gap: 1rem;
   }
 }
+
+.messagesCard {
+  background: var(--glass-bg);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.message {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(0, 212, 255, 0.1);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.message p {
+  white-space: pre-line;
+}
+
+.messageHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  color: var(--color-text);
+}
+
+.messageHead a {
+  color: var(--color-accent);
+}
+
+.messageHead time {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}

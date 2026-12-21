@@ -1,18 +1,18 @@
 import { useTranslation } from 'react-i18next';
+import { chooseLanguage } from '../../i18n';
 import styles from './LanguageToggle.module.css';
 
 export default function LanguageToggle() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const handleToggle = () => {
-    const newLang = i18n.language === 'pt' ? 'en' : 'pt';
-    i18n.changeLanguage(newLang);
+    chooseLanguage(i18n.language === 'pt' ? 'en' : 'pt');
   };
 
   const isPT = i18n.language === 'pt';
 
   return (
-    <button className={styles.toggle} onClick={handleToggle} aria-label="Toggle language">
+    <button className={styles.toggle} onClick={handleToggle} aria-label={t('a11y.language')}>
       <span className={isPT ? styles.active : styles.inactive}>PT</span>
       <span className={styles.divider}>/</span>
       <span className={!isPT ? styles.active : styles.inactive}>EN</span>

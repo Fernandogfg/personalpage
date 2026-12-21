@@ -2,14 +2,15 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useTypingEffect } from '../hooks/useTypingEffect';
 import Timeline from '../components/Timeline/Timeline';
-import SkillCard from '../components/SkillCard/SkillCard';
+import SkillsExplorer from '../components/SkillsExplorer/SkillsExplorer';
+import SocialLinks from '../components/SocialLinks/SocialLinks';
 import ProjectCard from '../components/ProjectCard/ProjectCard';
 import CertificateCard from '../components/CertificateCard/CertificateCard';
 import FloatingContactButton from '../components/FloatingContactButton/FloatingContactButton';
-import { skills } from '../data/skills';
 import { projects } from '../data/projects';
 import { certificates } from '../data/certificates';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import styles from './RecruiterPage.module.css';
 
 function ScrollArrow() {
@@ -71,9 +72,15 @@ function RecruiterHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6 }}
         >
-          <a href={i18n.language === 'en' ? '/CV_Fernando_Gabriel_EN.pdf' : '/CV_Fernando_Gabriel.pdf'} download className="btn btn-primary">
-            {t('recruiter_hero.cta_cv')}
-          </a>
+          <div className={styles.heroActions}>
+            <a href="#projects" className="btn btn-primary">
+              {t('recruiter_hero.cta_projects')}
+            </a>
+            <a href={i18n.language === 'en' ? '/CV_Fernando_Gabriel_EN.pdf' : '/CV_Fernando_Gabriel.pdf'} download className="btn btn-outline">
+              {t('recruiter_hero.cta_cv')}
+            </a>
+          </div>
+          <SocialLinks showLabels />
         </motion.div>
       </div>
     </section>
@@ -127,12 +134,6 @@ function AboutSection() {
 
 function SkillsSection() {
   const { t } = useTranslation();
-  const categories = [
-    { key: 'frontend', label: t('skills.frontend'), data: skills.frontend },
-    { key: 'backend', label: t('skills.backend'), data: skills.backend },
-    { key: 'tools', label: t('skills.tools'), data: skills.tools },
-  ];
-
   return (
     <section className="section" id="skills">
       <div className="container">
@@ -146,19 +147,7 @@ function SkillsSection() {
           {t('skills.subtitle')}
         </motion.p>
 
-        {categories.map((category) => (
-          <div key={category.key} className={styles.category}>
-            <motion.h3 className={styles.categoryTitle}
-              initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
-              {category.label}
-            </motion.h3>
-            <div className={styles.skillsGrid}>
-              {category.data.map((skill, i) => (
-                <SkillCard key={skill.name} name={skill.name} level={skill.level} delay={i * 0.1} />
-              ))}
-            </div>
-          </div>
-        ))}
+        <SkillsExplorer />
       </div>
     </section>
   );
@@ -252,7 +241,27 @@ function CertificatesSection() {
   );
 }
 
+function ContactSection() {
+  const { t } = useTranslation();
+
+  return (
+    <section className="section" id="contact">
+      <div className={`container ${styles.contact}`}>
+        <h2 className="section-title">{t('recruiter_contact.title')}</h2>
+        <p className="section-subtitle">{t('recruiter_contact.subtitle')}</p>
+        <SocialLinks showLabels />
+      </div>
+    </section>
+  );
+}
+
 export default function RecruiterPage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -265,7 +274,8 @@ export default function RecruiterPage() {
       <SkillsSection />
       <ProjectsSection />
       <CertificatesSection />
-      <FloatingContactButton href="mailto:fernandofgfg10@gmail.com" />
+      <ContactSection />
+      <FloatingContactButton href="#contact" />
     </motion.div>
   );
 }

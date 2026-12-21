@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import styles from './ProjectCard.module.css';
 
 export default function ProjectCard({ project, delay = 0 }) {
@@ -18,7 +19,7 @@ export default function ProjectCard({ project, delay = 0 }) {
     >
       <div className={styles.imageArea}>
         {project.image ? (
-          <img src={project.image} alt={project.title} />
+          <img src={project.image} alt={project.title} loading="lazy" />
         ) : (
           <div
             className={styles.placeholder}
@@ -39,6 +40,11 @@ export default function ProjectCard({ project, delay = 0 }) {
           ))}
         </div>
         <div className={styles.links}>
+          {project.caseStudy && (
+            <Link to={project.caseStudy} className={styles.linkPrimary}>
+              {t('projects.view_case')}
+            </Link>
+          )}
           {project.github && (
             <a href={project.github} target="_blank" rel="noopener noreferrer" className={styles.link}>
               {t('projects.view_code')}

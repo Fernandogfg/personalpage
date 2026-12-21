@@ -1,8 +1,8 @@
 export const certificates = [
   {
-    id: 'fisk',
-    icon: '🇬🇧',
-    file: '/certificado_fisk.jpg',
+    id: 'mach1',
+    icon: '🚀',
+    file: '/certificado_mach1.jpg',
   },
   {
     id: 'lcc_english',
@@ -15,17 +15,8 @@ export const certificates = [
     file: '/certificado_lcc_business.jpg',
   },
   {
-    id: 'senac',
-    icon: '💻',
-  },
-  {
-    id: 'kumon',
-    icon: '📝',
-    file: '/certificado_kumon.jpg',
-  },
-  {
-    id: 'mach1',
-    icon: '🚀',
-    file: '/certificado_mach1.pdf',
+    id: 'fisk',
+    icon: '📘',
+    file: '/certificado_fisk.jpg',
   },
 ];

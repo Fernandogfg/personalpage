@@ -25,7 +25,7 @@ export default function LoginModal({ isOpen, onClose }) {
       setPassword('');
     } catch (err) {
       setError(err.message === 'Invalid login credentials'
-        ? 'Email ou senha incorretos'
+        ? 'E-mail ou senha incorretos'
         : 'Erro ao fazer login. Tente novamente.');
     } finally {
       setLoading(false);
@@ -44,7 +44,7 @@ export default function LoginModal({ isOpen, onClose }) {
       if (error) throw error;
       setResetSent(true);
     } catch (err) {
-      setError('Erro ao enviar email. Verifique o endereco.');
+      setError('Erro ao enviar o e-mail. Verifique o endereço.');
     } finally {
       setLoading(false);
     }

@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import styles from './Timeline.module.css';
 
-const timelineKeys = ['2017a', '2017b', '2022', '2022b', 'now'];
+const timelineKeys = ['2017a', '2017b', '2022', '2022b', '2026', 'now'];
 
 export default function Timeline() {
   const { t } = useTranslation();

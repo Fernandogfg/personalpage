@@ -11,6 +11,8 @@ export default function DashboardPage() {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [messages, setMessages] = useState(null);
+  const [messagesError, setMessagesError] = useState(null);
 
   const fetchStats = useCallback(async () => {
     setLoading(true);
@@ -26,9 +28,20 @@ export default function DashboardPage() {
     }
   }, []);
 
+  const fetchMessages = useCallback(async () => {
+    const { data, error: queryError } = await supabase
+      .from('messages')
+      .select('id, name, email, project, budget, message, created_at')
+      .order('created_at', { ascending: false })
+      .limit(50);
+    if (queryError) setMessagesError(queryError.message);
+    else setMessages(data);
+  }, []);
+
   useEffect(() => {
     fetchStats();
-  }, [fetchStats]);
+    fetchMessages();
+  }, [fetchStats, fetchMessages]);
 
   const formatBytes = (bytes) => {
     if (bytes < 1024) return `${bytes} B`;
@@ -58,6 +71,24 @@ export default function DashboardPage() {
           <button onClick={signOut} className={styles.logoutBtn}>Sair</button>
         </div>
       </div>
+
+      <section className={styles.messagesCard}>
+        <h2 className={styles.cardTitle}>Mensagens do site</h2>
+        {messagesError && <p className={styles.errorHint}>Erro ao carregar mensagens: {messagesError}</p>}
+        {messages?.length === 0 && <p className={styles.errorHint}>Nenhuma mensagem ainda.</p>}
+        {messages?.map((m) => (
+          <article key={m.id} className={styles.message}>
+            <p className={styles.messageHead}>
+              <strong>{m.name}</strong>
+              <a href={`mailto:${m.email}`}>{m.email}</a>
+              <time dateTime={m.created_at}>{new Date(m.created_at).toLocaleString('pt-BR')}</time>
+            </p>
+            {m.project && <p><strong>Projeto:</strong> {m.project}</p>}
+            {m.budget && <p><strong>Orçamento:</strong> {m.budget}</p>}
+            {m.message && <p>{m.message}</p>}
+          </article>
+        ))}
+      </section>
 
       {error && (
         <div className={styles.errorCard}>

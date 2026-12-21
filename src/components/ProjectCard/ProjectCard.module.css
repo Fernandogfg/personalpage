@@ -90,7 +90,27 @@
 
 .links {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.linkPrimary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 1rem;
+  border-radius: var(--border-radius-sm);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: box-shadow var(--transition-fast);
+}
+
+.linkPrimary:hover {
+  box-shadow: var(--glow-accent);
 }
 
 .link {
@@ -101,6 +121,7 @@
   transition: color var(--transition-fast);
   display: flex;
   align-items: center;
+  min-height: 40px;
   gap: 0.3rem;
 }
 

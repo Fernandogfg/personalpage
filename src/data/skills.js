@@ -1,23 +1,27 @@
+// `projects` lista os ids (src/data/projects.js) onde a tecnologia foi usada de verdade.
 export const skills = {
   frontend: [
-    { name: 'React', level: 85 },
-    { name: 'TypeScript', level: 75 },
-    { name: 'JavaScript', level: 90 },
-    { name: 'HTML5', level: 95 },
-    { name: 'CSS3', level: 90 },
+    { name: 'React', projects: [1, 2, 3, 4, 7] },
+    { name: 'TypeScript', projects: [1, 2, 4, 7] },
+    { name: 'JavaScript', projects: [3, 8] },
+    { name: 'HTML5 / CSS3', projects: [3, 8] },
+    { name: 'Tailwind CSS', projects: [1, 2, 4, 7] },
+    { name: 'Framer Motion', projects: [2, 3] },
   ],
   backend: [
-    { name: 'Java', level: 75 },
-    { name: 'Node.js', level: 80 },
-    { name: 'Firebase', level: 80 },
-    { name: 'Supabase', level: 75 },
-    { name: 'PostgreSQL', level: 70 },
-    { name: 'PHP', level: 65 },
+    { name: 'Node.js', projects: [1] },
+    { name: 'PHP', projects: [1] },
+    { name: 'PostgreSQL', projects: [1, 2, 3] },
+    { name: 'Supabase', projects: [1, 2, 3] },
+    { name: 'Firebase', projects: [7] },
+    { name: 'Java', projects: [] },
   ],
   tools: [
-    { name: 'Git', level: 85 },
-    { name: 'Docker', level: 60 },
-    { name: 'Cloudflare', level: 75 },
-    { name: 'Playwright', level: 70 },
-  ]
+    { name: 'Git / GitHub', projects: [1, 2, 3, 4] },
+    { name: 'Docker', projects: [1] },
+    { name: 'Capacitor (Android)', projects: [1] },
+    { name: 'Cloudflare', projects: [1, 2, 3, 8] },
+    { name: 'Playwright', projects: [2] },
+    { name: 'PWA', projects: [4, 7] },
+  ],
 };
