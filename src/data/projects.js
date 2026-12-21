@@ -2,10 +2,10 @@ export const projects = [
   {
     id: 1,
     title: 'Harmonify',
-    description: 'Plataforma SaaS de gestão para equoterapia e serviços equestres. Agendamentos, anamnese digital, gestão de clientes/fornecedores e app Android.',
-    descriptionEn: 'SaaS management platform for equine therapy services. Appointment scheduling, digital anamnesis, client/supplier CRM, financial reports, and native Android app via Capacitor.',
+    description: 'SaaS de gestão para clínicas e profissionais de estética, saúde e bem-estar. Agenda online, anamnese digital, financeiro, estoque e equipe num só lugar, com lembretes por WhatsApp, marca personalizada por clínica e app Android.',
+    descriptionEn: 'SaaS management platform for aesthetics, health and wellness clinics. Online scheduling, digital patient intake forms, finances, inventory and staff in one place, with WhatsApp reminders, per-clinic branding and an Android app.',
     image: '/projects/harmonify.webp',
-    tags: ['React 19', 'TypeScript', 'Firebase', 'Capacitor', 'Tailwind', 'PHP'],
+    tags: ['React 19', 'TypeScript', 'Supabase', 'Node.js', 'PHP', 'Capacitor', 'Tailwind'],
     category: 'fullstack',
     github: null,
     demo: null,

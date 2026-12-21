@@ -32,8 +32,8 @@ CONTENT = {
         ],
         "s_proj": "PROJETOS",
         "projects": [
-            ("Harmonify", "React 19, TS, Firebase, Capacitor, Tailwind, PHP, Workers",
-             "Plataforma SaaS de gestão para equoterapia/serviços equestres. Sistema completo com agendamentos, anamnese digital, gestão de clientes/fornecedores, deploy staging/prod e app Android via Capacitor."),
+            ("Harmonify", "React 19, TS, Supabase, Node.js, PHP, Capacitor, Tailwind",
+             "SaaS de gestão para clínicas de estética, saúde e bem-estar. Agenda online, anamnese digital, financeiro, estoque, equipe, lembretes por WhatsApp, deploy staging/prod e app Android via Capacitor."),
             ("PicaWood (Guarim Madeiras)", "React 19, TS, Supabase, Tailwind, Playwright",
              "E-commerce para cliente real. Loja com catálogo, filtros, carrinho, admin com gestão de fontes/temas, i18n (PT/EN/ES), testes E2E com Playwright e deploy em produção."),
             ("TimeOut", "TypeScript, React, PWA, Vite",
@@ -72,8 +72,8 @@ CONTENT = {
         ],
         "s_proj": "PROJECTS",
         "projects": [
-            ("Harmonify", "React 19, TS, Firebase, Capacitor, Tailwind, PHP, Workers",
-             "SaaS management platform for equine therapy services. Full system with scheduling, digital anamnesis, client/supplier management, staging/prod deploy, and Android app via Capacitor."),
+            ("Harmonify", "React 19, TS, Supabase, Node.js, PHP, Capacitor, Tailwind",
+             "SaaS management platform for aesthetics, health and wellness clinics. Online scheduling, digital intake forms, finances, inventory, staff, WhatsApp reminders, staging/prod deploy, and Android app via Capacitor."),
             ("PicaWood (Guarim Madeiras)", "React 19, TS, Supabase, Tailwind, Playwright",
              "E-commerce for a real client. Store with catalog, filters, cart, admin with font/theme management, i18n (PT/EN/ES), E2E tests with Playwright and production deploy."),
             ("TimeOut", "TypeScript, React, PWA, Vite",
