@@ -33,7 +33,7 @@ CONTENT = {
         "s_exp": "EXPERIÊNCIA",
         "exp": [
             ("Desenvolvedor Full Stack – Harmonify", "Fev 2026 – atual", "React 19, TS, Supabase, Node.js, Redis, PHP, Capacitor, Tailwind",
-             "SaaS de gestão para clínicas de estética, saúde e bem-estar, em testes com os primeiros usuários. Projeto em equipe, com agenda online, anamnese digital, financeiro, estoque e app Android. Desenvolvi os lembretes por WhatsApp (Node.js, fila com BullMQ/Redis) e integrei pagamentos por cartão e PIX via Mercado Pago; atuo também na agenda, na anamnese e no agendamento público.",
+             "SaaS de gestão para clínicas de estética, saúde e bem-estar, em testes com os primeiros usuários. Projeto em equipe, com agenda online, anamnese digital, financeiro, estoque e app Android. Desenvolvi os lembretes por WhatsApp (Node.js, fila com BullMQ/Redis) e participei da integração de pagamentos por cartão e PIX com o Mercado Pago, da geração da cobrança à confirmação pela API. Atuo também no front-end, na agenda, na anamnese e no agendamento público.",
              "harmonify.com.br"),
             ("Desenvolvedor Full Stack (freelance) – PicaWood (Guarim Madeiras)", "Abr 2026 – atual", "React 19, TS, Supabase, Tailwind, Playwright",
              "E-commerce para cliente real. Catálogo, filtros e carrinho; painel administrativo com gestão de fontes e temas; três idiomas (PT/EN/ES); testes E2E com Playwright e loja publicada. Modelei o banco em SQL (PostgreSQL/Supabase): 17 tabelas, como produtos, pedidos, pagamentos, cupons e promoções, todas com RLS.",
@@ -80,7 +80,7 @@ CONTENT = {
         "s_exp": "EXPERIENCE",
         "exp": [
             ("Full Stack Developer – Harmonify", "Feb 2026 – Present", "React 19, TS, Supabase, Node.js, Redis, PHP, Capacitor, Tailwind",
-             "SaaS management platform for aesthetics, health, and wellness clinics, in testing with its first users. Team project with online scheduling, digital intake forms, finances, inventory, and an Android app. I built the WhatsApp reminder service (Node.js, BullMQ/Redis queue) and integrated card and PIX payments with Mercado Pago; I also work on scheduling, intake forms, and public booking.",
+             "SaaS management platform for aesthetics, health, and wellness clinics, in testing with its first users. Team project with online scheduling, digital intake forms, finances, inventory, and an Android app. I built the WhatsApp reminder service (Node.js, BullMQ/Redis queue) and helped integrate card and PIX payments with Mercado Pago, from creating the charge to confirming payment through the API. I also work on the front end, scheduling, intake forms, and public booking.",
              "harmonify.com.br"),
             ("Full Stack Developer (Freelance) – PicaWood (Guarim Madeiras)", "Apr 2026 – Present", "React 19, TS, Supabase, Tailwind, Playwright",
              "E-commerce store for a real client. Catalog, filters, and cart; admin panel with font and theme management; three languages (PT/EN/ES); E2E tests with Playwright; store published. Designed the SQL database (PostgreSQL/Supabase): 17 tables, including products, orders, payments, coupons, and promotions, all with RLS.",
