@@ -12,17 +12,21 @@ export default function QuickSwitcher({ isOpen, onClose, notes, onSelect, onCrea
 
   const canCreate = query && !notes.some(n => n.title.toLowerCase() === query.toLowerCase());
 
-  useEffect(() => {
+  // Limpa a busca sempre que o switcher abre (ajuste de estado durante o render)
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
     if (isOpen) {
       setQuery('');
       setSelectedIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
     }
-  }, [isOpen]);
+  }
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
+    if (!isOpen) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 50);
+    return () => clearTimeout(t);
+  }, [isOpen]);
 
   const totalItems = filtered.length + (canCreate ? 1 : 0);
 
@@ -56,7 +60,7 @@ export default function QuickSwitcher({ isOpen, onClose, notes, onSelect, onCrea
           ref={inputRef}
           type="text"
           value={query}
-          onChange={e => setQuery(e.target.value)}
+          onChange={e => { setQuery(e.target.value); setSelectedIndex(0); }}
           onKeyDown={handleKeyDown}
           className={styles.input}
           placeholder="Abrir nota..."

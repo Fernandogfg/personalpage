@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 import styles from './BooksPage.module.css';
@@ -10,6 +10,14 @@ const STATUS_LABELS = {
 };
 
 const STATUS_ORDER = ['reading', 'want_to_read', 'read'];
+
+function queryBooks(userId) {
+  return supabase
+    .from('books')
+    .select('*')
+    .eq('user_id', userId)
+    .order('updated_at', { ascending: false });
+}
 
 async function searchOpenLibrary(query) {
   if (!query.trim()) return [];
@@ -95,31 +103,42 @@ export default function BooksPage() {
   const dragItem = useRef(null);
   const dragOverItem = useRef(null);
 
-  const fetchBooks = useCallback(async () => {
-    const { data, error } = await supabase
-      .from('books')
-      .select('*')
-      .eq('user_id', user.id)
-      .order('updated_at', { ascending: false });
-
+  const applyBooksResult = ({ data, error }) => {
     if (error) {
       setDbError(true);
       return;
     }
     if (data) setBooks(data);
-  }, [user.id]);
+  };
 
-  useEffect(() => { fetchBooks(); }, [fetchBooks]);
+  const fetchBooks = () => queryBooks(user.id).then(applyBooksResult);
 
   useEffect(() => {
-    if (searchOpen) {
-      setAddMode('search');
-      setManualForm(EMPTY_MANUAL);
-      setTimeout(() => searchInputRef.current?.focus(), 50);
-    } else {
-      setSearchQuery('');
-      setSearchResults([]);
-    }
+    let active = true;
+    queryBooks(user.id).then(({ data, error }) => {
+      if (!active) return;
+      if (error) setDbError(true);
+      else if (data) setBooks(data);
+    });
+    return () => { active = false; };
+  }, [user.id]);
+
+  const openSearch = () => {
+    setAddMode('search');
+    setManualForm(EMPTY_MANUAL);
+    setSearchOpen(true);
+  };
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    setSearchQuery('');
+    setSearchResults([]);
+  };
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const t = setTimeout(() => searchInputRef.current?.focus(), 50);
+    return () => clearTimeout(t);
   }, [searchOpen]);
 
   const handleSearchInput = (val) => {
@@ -137,7 +156,7 @@ export default function BooksPage() {
   const addBook = async (bookData) => {
     const existing = books.find(b => b.google_books_id === bookData.google_books_id);
     if (existing) {
-      setSearchOpen(false);
+      closeSearch();
       return;
     }
 
@@ -157,7 +176,7 @@ export default function BooksPage() {
 
     if (!error && data) {
       setBooks(prev => [data, ...prev]);
-      setSearchOpen(false);
+      closeSearch();
     }
   };
 
@@ -298,7 +317,7 @@ export default function BooksPage() {
       {/* Header */}
       <div className={styles.header}>
         <h1 className={styles.title}>Meus Livros</h1>
-        <button className={styles.addBtn} onClick={() => setSearchOpen(true)}>
+        <button className={styles.addBtn} onClick={openSearch}>
           + Adicionar livro
         </button>
       </div>
@@ -435,7 +454,7 @@ export default function BooksPage() {
           {filteredBooks.length === 0 && (
             <div className={styles.empty}>
               <p>{filter === 'all' ? 'Nenhum livro adicionado ainda' : `Nenhum livro com status "${STATUS_LABELS[filter] || filter}"`}</p>
-              <button className={styles.addBtn} onClick={() => setSearchOpen(true)}>
+              <button className={styles.addBtn} onClick={openSearch}>
                 Buscar e adicionar livro
               </button>
             </div>
@@ -445,7 +464,7 @@ export default function BooksPage() {
 
       {/* Search / Add modal */}
       {searchOpen && (
-        <div className={styles.overlay} onClick={() => setSearchOpen(false)}>
+        <div className={styles.overlay} onClick={closeSearch}>
           <div className={styles.modal} onClick={e => e.stopPropagation()}>
             {/* Mode tabs */}
             <div className={styles.modalTabs}>
@@ -461,7 +480,7 @@ export default function BooksPage() {
               >
                 Manual
               </button>
-              <button className={styles.modalClose} onClick={() => setSearchOpen(false)}>
+              <button className={styles.modalClose} onClick={closeSearch}>
                 &#x2715;
               </button>
             </div>

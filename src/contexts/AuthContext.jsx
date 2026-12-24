@@ -6,24 +6,18 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [authError, setAuthError] = useState(null);
+  const [loading, setLoading] = useState(() => Boolean(supabase));
+  // Erro vindo do link de e-mail (ex.: link expirado), lido uma vez da URL
+  const [authError, setAuthError] = useState(() => {
+    const hash = window.location.hash;
+    if (!hash.includes('error=')) return null;
+    const errorDesc = new URLSearchParams(hash.substring(1)).get('error_description');
+    return errorDesc ? errorDesc.replace(/\+/g, ' ') : null;
+  });
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
-
-    const hash = window.location.hash;
-    if (hash.includes('error=')) {
-      const params = new URLSearchParams(hash.substring(1));
-      const errorDesc = params.get('error_description');
-      if (errorDesc) {
-        setAuthError(errorDesc.replace(/\+/g, ' '));
-      }
-    }
+    if (!supabase) return;
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
@@ -62,6 +56,7 @@ export function AuthProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components -- hook do próprio contexto
 export function useAuth() {
   const context = useContext(AuthContext);
   if (!context) throw new Error('useAuth must be used within AuthProvider');

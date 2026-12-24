@@ -14,8 +14,10 @@ export function useTypingEffect(strings, typingSpeed = 100, deletingSpeed = 50, 
       timeout = setTimeout(() => setIsDeleting(true), pauseTime);
     } else if (isDeleting && text === '') {
       // Finished deleting, move to next string
-      setIsDeleting(false);
-      setStringIndex((prev) => (prev + 1) % strings.length);
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setStringIndex((prev) => (prev + 1) % strings.length);
+      }, typingSpeed);
     } else {
       // Typing or deleting
       timeout = setTimeout(() => {

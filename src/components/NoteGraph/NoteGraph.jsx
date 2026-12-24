@@ -261,7 +261,6 @@ export default function NoteGraph({ notes, activeId, onSelectNote }) {
     });
 
     ctx.restore();
-    s.animFrame = requestAnimationFrame(draw);
   }, [activeId, getConnected, getRadius]);
 
   // Build graph data and simulation
@@ -348,7 +347,11 @@ export default function NoteGraph({ notes, activeId, onSelectNote }) {
   // Animation loop
   useEffect(() => {
     const s = stateRef.current;
-    s.animFrame = requestAnimationFrame(draw);
+    const loop = () => {
+      draw();
+      s.animFrame = requestAnimationFrame(loop);
+    };
+    s.animFrame = requestAnimationFrame(loop);
     return () => { if (s.animFrame) cancelAnimationFrame(s.animFrame); };
   }, [draw]);
 

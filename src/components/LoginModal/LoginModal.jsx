@@ -43,7 +43,7 @@ export default function LoginModal({ isOpen, onClose }) {
       });
       if (error) throw error;
       setResetSent(true);
-    } catch (err) {
+    } catch {
       setError('Erro ao enviar o e-mail. Verifique o endereço.');
     } finally {
       setLoading(false);

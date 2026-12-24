@@ -90,6 +90,14 @@ const cmTheme = EditorView.theme({
   },
 }, { dark: true });
 
+function queryNotes(userId) {
+  return supabase
+    .from('notes')
+    .select('id, title, content, updated_at')
+    .eq('user_id', userId)
+    .order('updated_at', { ascending: false });
+}
+
 export default function NotesPage() {
   const { user } = useAuth();
   const [notes, setNotes] = useState([]);
@@ -109,7 +117,9 @@ export default function NotesPage() {
 
   useEffect(() => { notesRef.current = notes; }, [notes]);
 
+  // O ref só é lido quando o autocomplete roda (ao digitar [[), nunca durante o render
   const wikiLinkCompletion = useMemo(() => {
+    // eslint-disable-next-line react-hooks/refs
     return autocompletion({
       override: [(ctx) => {
         const before = ctx.matchBefore(/\[\[[^\]]*$/);
@@ -139,23 +149,63 @@ export default function NotesPage() {
     wikiLinkCompletion,
   ], [wikiLinkCompletion]);
 
-  const fetchNotes = useCallback(async () => {
-    const { data, error } = await supabase
-      .from('notes')
-      .select('id, title, content, updated_at')
-      .eq('user_id', user.id)
-      .order('updated_at', { ascending: false });
-
+  const applyNotesResult = ({ data, error }) => {
     if (error) {
       setDbError(true);
       return;
     }
     if (data) setNotes(data);
-  }, [user.id]);
+  };
+
+  const fetchNotes = () => queryNotes(user.id).then(applyNotesResult);
 
   useEffect(() => {
-    fetchNotes();
-  }, [fetchNotes]);
+    let active = true;
+    queryNotes(user.id).then(({ data, error }) => {
+      if (!active) return;
+      if (error) setDbError(true);
+      else if (data) setNotes(data);
+    });
+    return () => { active = false; };
+  }, [user.id]);
+
+  const createNote = useCallback(async () => {
+    const { data, error } = await supabase
+      .from('notes')
+      .insert({ title: 'Sem título', content: '', user_id: user.id })
+      .select()
+      .single();
+
+    if (error) {
+      setDbError(true);
+      return;
+    }
+
+    if (data) {
+      setNotes(prev => [data, ...prev]);
+      setActiveId(data.id);
+      setTitle(data.title);
+      setContent('');
+      setView('edit');
+      if (window.innerWidth < 768) setSidebarOpen(false);
+    }
+  }, [user.id]);
+
+  const createNoteWithTitle = useCallback(async (noteTitle) => {
+    const { data, error } = await supabase
+      .from('notes')
+      .insert({ title: noteTitle, content: '', user_id: user.id })
+      .select()
+      .single();
+
+    if (!error && data) {
+      setNotes(prev => [data, ...prev]);
+      setActiveId(data.id);
+      setTitle(data.title);
+      setContent('');
+      setView('edit');
+    }
+  }, [user.id]);
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -171,7 +221,7 @@ export default function NotesPage() {
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, []);
+  }, [createNote]);
 
   const saveNote = useCallback(async (id, newTitle, newContent) => {
     setSaving(true);
@@ -218,11 +268,6 @@ export default function NotesPage() {
     if (window.innerWidth < 768) setSidebarOpen(false);
   }, [activeId, title, content, saveNote, view]);
 
-  const selectNoteById = useCallback((id) => {
-    const note = notes.find(n => n.id === id);
-    if (note) selectNote(note);
-  }, [notes, selectNote]);
-
   const previewNoteInGraph = useCallback((id) => {
     const note = notes.find(n => n.id === id);
     if (note) {
@@ -230,44 +275,6 @@ export default function NotesPage() {
       setActiveId(note.id);
     }
   }, [notes]);
-
-  const createNote = async () => {
-    const { data, error } = await supabase
-      .from('notes')
-      .insert({ title: 'Sem título', content: '', user_id: user.id })
-      .select()
-      .single();
-
-    if (error) {
-      setDbError(true);
-      return;
-    }
-
-    if (data) {
-      setNotes(prev => [data, ...prev]);
-      setActiveId(data.id);
-      setTitle(data.title);
-      setContent('');
-      setView('edit');
-      if (window.innerWidth < 768) setSidebarOpen(false);
-    }
-  };
-
-  const createNoteWithTitle = async (noteTitle) => {
-    const { data, error } = await supabase
-      .from('notes')
-      .insert({ title: noteTitle, content: '', user_id: user.id })
-      .select()
-      .single();
-
-    if (!error && data) {
-      setNotes(prev => [data, ...prev]);
-      setActiveId(data.id);
-      setTitle(data.title);
-      setContent('');
-      setView('edit');
-    }
-  };
 
   const deleteNote = async (id) => {
     await supabase.from('notes').delete().eq('id', id);
@@ -288,7 +295,7 @@ export default function NotesPage() {
     } else {
       createNoteWithTitle(noteTitle);
     }
-  }, [notes, selectNote]);
+  }, [notes, selectNote, createNoteWithTitle]);
 
   const renderContent = (text) => {
     return text.replace(
