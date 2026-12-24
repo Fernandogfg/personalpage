@@ -36,6 +36,8 @@ CONTENT = {
              "SaaS de gestão para clínicas de estética, saúde e bem-estar. Projeto em equipe, com agenda online, anamnese digital, financeiro, estoque e app Android. Desenvolvi o serviço de lembretes por WhatsApp (Node.js, fila com BullMQ/Redis e recarga de créditos via PIX) e atuo na agenda, na anamnese e no agendamento público. — harmonify.com.br"),
             ("PicaWood (Guarim Madeiras)", "React 19, TS, Supabase, Tailwind, Playwright",
              "E-commerce para cliente real. Catálogo, filtros e carrinho; painel administrativo com gestão de fontes e temas; três idiomas (PT/EN/ES); testes E2E com Playwright e deploy em produção. — picawood.com.br"),
+            ("Ilhas de Coerência", "React 19, TS, Firebase, PWA, Tailwind",
+             "App instalável (PWA) para cliente real: agenda semanal de um grupo de terapeutas. Login com Google, permissões por papel validadas no servidor (Firebase) e geração da imagem da agenda para redes sociais. Em fase final antes da publicação."),
             ("FernanDev (Portfólio)", "React 19, Vite, Framer Motion, Supabase",
              "Portfólio pessoal bilíngue (PT/EN), com formulário de contato no Supabase e deploy no Cloudflare. — fernandev.com.br"),
         ],
@@ -47,7 +49,8 @@ CONTENT = {
         "s_courses": "CURSOS E CERTIFICAÇÕES",
         "courses": [
             ("Front-End Expert – Trilha Dev FullStack (810h)", "Out 2022 – Jul 2023", "Mach1 – Academia de Programadores"),
-            ("Business Diploma – Fundamental Level (100h)", "Jan 2017 – Fev 2017", "ISS Language & Career College of BC (LCC) – Vancouver, Canadá"),
+            ("Business Diploma – Fundamental Level (100h)", "Jan 2017 – Fev 2017", "ISS Language & Career College of BC (LCC) – Vancouver, Canadá",
+             "Disciplinas incluíram Banking and Finance, Business Communication e Customer Service."),
             ("Intensive English Certificate – IE7 Advanced (100h)", "Fev 2017", "ISS Language & Career College of BC (LCC) – Vancouver, Canadá"),
             ("Curso de Inglês – Teens Advanced", "Ago 2010 – Dez 2014", "Fisk Centro de Ensino – Campo Grande, MS"),
         ],
@@ -75,6 +78,8 @@ CONTENT = {
              "SaaS management platform for aesthetics, health, and wellness clinics. Team project with online scheduling, digital intake forms, finances, inventory, and an Android app. I built the WhatsApp reminder service (Node.js, BullMQ/Redis queue, credit top-ups via PIX) and work on scheduling, intake forms, and public booking. — harmonify.com.br"),
             ("PicaWood (Guarim Madeiras)", "React 19, TS, Supabase, Tailwind, Playwright",
              "E-commerce store for a real client. Catalog, filters, and cart; admin panel with font and theme management; three languages (PT/EN/ES); E2E tests with Playwright and production deployment. — picawood.com.br"),
+            ("Ilhas de Coerência", "React 19, TS, Firebase, PWA, Tailwind",
+             "Installable app (PWA) for a real client: weekly practice schedule for a group of therapists. Google sign-in, role-based permissions enforced server-side (Firebase), and automatic generation of the weekly schedule image for social media. In the final stage before launch."),
             ("FernanDev (Portfolio)", "React 19, Vite, Framer Motion, Supabase",
              "Bilingual (PT/EN) personal portfolio with a Supabase contact form, deployed on Cloudflare. — fernandev.com.br"),
         ],
@@ -86,7 +91,8 @@ CONTENT = {
         "s_courses": "COURSES & CERTIFICATIONS",
         "courses": [
             ("Front-End Expert – FullStack Dev Track (810h)", "Oct 2022 – Jul 2023", "Mach1 – Academia de Programadores"),
-            ("Business Diploma – Fundamental Level (100h)", "Jan 2017 – Feb 2017", "ISS Language & Career College of BC (LCC) – Vancouver, Canada"),
+            ("Business Diploma – Fundamental Level (100h)", "Jan 2017 – Feb 2017", "ISS Language & Career College of BC (LCC) – Vancouver, Canada",
+             "Coursework included Banking and Finance, Business Communication, and Customer Service."),
             ("Intensive English Certificate – IE7 Advanced (100h)", "Feb 2017", "ISS Language & Career College of BC (LCC) – Vancouver, Canada"),
             ("English Course – Teens Advanced", "Aug 2010 – Dec 2014", "Fisk Centro de Ensino – Campo Grande, Brazil"),
         ],
@@ -148,11 +154,14 @@ def build(lang, out):
 
     def dated(items):
         nonlocal y
-        for title, date, sub in items:
+        for title, date, sub, *extra in items:
             c.setFillColor(DARK); c.setFont("Helvetica-Bold", 8.8); c.drawString(IND, y, title)
             c.setFillColor(GRAY); c.setFont("Helvetica", 8.2); c.drawRightString(R, y, date)
             y -= 11.5
             c.setFont("Helvetica", 8.2); c.drawString(IND, y, sub)
+            for line in extra:
+                y -= 10.5
+                c.setFillColor(TEXT); c.setFont("Helvetica-Oblique", 8.0); c.drawString(IND, y, line)
             y -= 12.5
 
     section(d["s_edu"]); dated(d["edu"])
