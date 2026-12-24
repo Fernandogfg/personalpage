@@ -40,19 +40,6 @@ export const projects = [
     gradient: 'linear-gradient(135deg, #0a0a1a, #00d4ff22, #0066ff44)',
   },
   {
-    id: 4,
-    title: 'TimeOut',
-    description: 'PWA mobile-first para execução de treinos de academia. 100% offline, acompanhamento de séries de segunda a sexta.',
-    descriptionEn: 'Mobile-first PWA for gym training programs. 100% offline, tracks fixed workouts Monday through Friday.',
-    image: '/projects/timeout.webp',
-    tags: ['TypeScript', 'React', 'PWA', 'Vite'],
-    category: 'frontend',
-    github: 'https://github.com/Fernandogfg/TimeOut',
-    demo: 'https://timeout-app-gold.vercel.app',
-    icon: 'TO',
-    gradient: 'linear-gradient(135deg, #7c3aed, #8b5cf6, #a78bfa)',
-  },
-  {
     id: 7,
     title: 'Ilhas de Coerência',
     description: 'Aplicativo instalável no celular (PWA) para a agenda de práticas de um grupo de terapeutas. As facilitadoras confirmam as sessões da semana com login Google; a cuidadora fecha a grade e gera a imagem da agenda semanal (post e story). Permissões por papel garantidas no servidor.',
@@ -67,7 +54,8 @@ export const projects = [
   },
   {
     id: 8,
-    title: 'Rosemary Fioresi',
+    title: 'Landing page para psicoterapeuta',
+    titleEn: 'Landing page for a psychotherapist',
     description: 'Landing page one-page bilíngue (PT/EN) para psicoterapeuta transpessoal e vibracional / mestre de Reiki. Inclui painel administrativo com gerador de certificados de cursos e integração com WhatsApp.',
     descriptionEn: 'Bilingual (PT/EN) one-page landing site for a transpersonal and vibrational psychotherapist / Reiki master. Includes an admin panel with a course-certificate generator and WhatsApp integration.',
     image: '/projects/rosemary.webp',
@@ -75,7 +63,7 @@ export const projects = [
     category: 'frontend',
     github: null,
     demo: null,
-    icon: 'RF',
+    icon: 'LP',
     gradient: 'linear-gradient(135deg, #831843, #a21caf, #d946ef)',
   },
 ];
