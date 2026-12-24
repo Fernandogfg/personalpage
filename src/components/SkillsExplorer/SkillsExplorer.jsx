@@ -9,8 +9,9 @@ const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 const categories = ['frontend', 'backend', 'tools'];
 
 export default function SkillsExplorer() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [active, setActive] = useState(null);
+  const titleOf = (p) => (i18n.language === 'en' && p.titleEn) || p.title;
 
   return (
     <div>
@@ -32,7 +33,7 @@ export default function SkillsExplorer() {
             aria-pressed={active === p.id}
             onClick={() => setActive(active === p.id ? null : p.id)}
           >
-            {p.title}
+            {titleOf(p)}
           </button>
         ))}
       </div>
@@ -60,7 +61,7 @@ export default function SkillsExplorer() {
                     <span className={styles.name}>{skill.name}</span>
                     <span className={styles.where}>
                       {skill.projects.length > 0
-                        ? skill.projects.map((id) => byId[id].title).join(' · ')
+                        ? skill.projects.map((id) => titleOf(byId[id])).join(' · ')
                         : t('skills.no_project')}
                     </span>
                   </li>
