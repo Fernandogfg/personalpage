@@ -20,26 +20,31 @@ CONTENT = {
         "name": "Fernando Gabriel Flores Gonçalves",
         "role": "Desenvolvedor Full Stack Júnior",
         "contact1": "Campo Grande, MS  |  (67) 99177-7181  |  fernandofgfg10@gmail.com",
-        "contact2": "github.com/Fernandogfg  |  linkedin.com/in/fernando-gabriel-b219272b2  |  fernandev.com.br",
+        "contact2": "github.com/Fernandogfg  |  linkedin.com/in/fernandogabriel-dev  |  fernandev.com.br",
         "s_obj": "OBJETIVO",
-        "obj": "Desenvolvedor Full Stack Júnior, bacharel em Ciência da Computação, com experiência prática em projetos reais em produção, incluindo uma plataforma SaaS e um e-commerce. Vivência internacional no Canadá, inglês fluente e prática em desenvolvimento assistido por IA (Claude Code, MCPs). Busco contribuir com equipes ágeis em todo o ciclo de desenvolvimento de software.",
+        "obj": "Desenvolvedor Full Stack Júnior, bacharel em Ciência da Computação, com experiência em projetos reais: um SaaS em testes com os primeiros usuários e um e-commerce já publicado. Vivência internacional no Canadá, inglês fluente e prática em desenvolvimento assistido por IA (Claude Code, MCPs). Busco contribuir com equipes ágeis em todo o ciclo de desenvolvimento de software.",
         "s_skills": "HABILIDADES TÉCNICAS",
         "skills": [
             ("Frontend:", "React 19, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Framer Motion, GSAP"),
-            ("Backend:", "Node.js, Java, PHP, Firebase, Supabase, PostgreSQL, Cloudflare Workers"),
+            ("Backend:", "Node.js, Java, PHP, Firebase, Supabase, PostgreSQL, Redis, Cloudflare Workers"),
             ("Mobile:", "Capacitor (Android), PWA"),
             ("Ferramentas:", "Git/GitHub, VS Code, Vite, Claude Code, MCPs, Playwright, Figma, Cloudflare Pages"),
         ],
+        "s_exp": "EXPERIÊNCIA",
+        "exp": [
+            ("Desenvolvedor Full Stack – Harmonify", "Fev 2026 – atual", "React 19, TS, Supabase, Node.js, Redis, PHP, Capacitor, Tailwind",
+             "SaaS de gestão para clínicas de estética, saúde e bem-estar, em testes com os primeiros usuários. Projeto em equipe, com agenda online, anamnese digital, financeiro, estoque e app Android. Desenvolvi o serviço de lembretes por WhatsApp (Node.js, fila com BullMQ/Redis, pagamentos por cartão e PIX) e atuo na agenda, na anamnese e no agendamento público.",
+             "harmonify.com.br"),
+            ("Desenvolvedor Full Stack (freelance) – PicaWood (Guarim Madeiras)", "Abr 2026 – atual", "React 19, TS, Supabase, Tailwind, Playwright",
+             "E-commerce para cliente real. Catálogo, filtros e carrinho; painel administrativo com gestão de fontes e temas; três idiomas (PT/EN/ES); testes E2E com Playwright e loja publicada.",
+             "picawood.com.br"),
+        ],
         "s_proj": "PROJETOS",
         "projects": [
-            ("Harmonify", "React 19, TS, Supabase, Node.js, PHP, Capacitor, Tailwind",
-             "SaaS de gestão para clínicas de estética, saúde e bem-estar. Projeto em equipe, com agenda online, anamnese digital, financeiro, estoque e app Android. Desenvolvi o serviço de lembretes por WhatsApp (Node.js, fila com BullMQ/Redis e recarga de créditos via PIX) e atuo na agenda, na anamnese e no agendamento público. — harmonify.com.br"),
-            ("PicaWood (Guarim Madeiras)", "React 19, TS, Supabase, Tailwind, Playwright",
-             "E-commerce para cliente real. Catálogo, filtros e carrinho; painel administrativo com gestão de fontes e temas; três idiomas (PT/EN/ES); testes E2E com Playwright e deploy em produção. — picawood.com.br"),
             ("Ilhas de Coerência", "React 19, TS, Firebase, PWA, Tailwind",
-             "App instalável (PWA) para cliente real: agenda semanal de um grupo de terapeutas. Login com Google, permissões por papel validadas no servidor (Firebase) e geração da imagem da agenda para redes sociais. Em fase final antes da publicação."),
+             "App instalável (PWA) para cliente real: agenda semanal de um grupo de terapeutas. Login com Google, permissões por papel validadas no servidor (Firebase) e geração da imagem da agenda para redes sociais. Em fase final antes da publicação.", None),
             ("FernanDev (Portfólio)", "React 19, Vite, Framer Motion, Supabase",
-             "Portfólio pessoal bilíngue (PT/EN), com formulário de contato no Supabase e deploy no Cloudflare. — fernandev.com.br"),
+             "Portfólio pessoal bilíngue (PT/EN), com formulário de contato no Supabase e deploy no Cloudflare.", "fernandev.com.br"),
         ],
         "s_edu": "FORMAÇÃO ACADÊMICA",
         "edu": [
@@ -61,27 +66,32 @@ CONTENT = {
         "title": "CV - Fernando Gabriel Flores Gonçalves",
         "name": "Fernando Gabriel Flores Gonçalves",
         "role": "Junior Full Stack Developer",
-        "contact1": "Campo Grande, MS  |  (67) 99177-7181  |  fernandofgfg10@gmail.com",
-        "contact2": "github.com/Fernandogfg  |  linkedin.com/in/fernando-gabriel-b219272b2  |  fernandev.com.br",
+        "contact1": "Campo Grande, Brazil  |  +55 67 99177-7181  |  fernandofgfg10@gmail.com",
+        "contact2": "github.com/Fernandogfg  |  linkedin.com/in/fernandogabriel-dev  |  fernandev.com.br",
         "s_obj": "OBJECTIVE",
-        "obj": "Junior Full Stack Developer with a Bachelor's degree in Computer Science and hands-on experience in real projects running in production, including a SaaS platform and an e-commerce store. Studied in Canada, fluent in English, and experienced with AI-assisted development (Claude Code, MCPs). Looking to contribute to agile teams across the full software development lifecycle.",
+        "obj": "Junior Full Stack Developer with a Bachelor's degree in Computer Science and hands-on experience in real projects, including a SaaS in testing with its first users and a published e-commerce store. Studied in Canada, fluent in English, and experienced with AI-assisted development (Claude Code, MCPs). Looking to contribute to agile teams across the full software development lifecycle.",
         "s_skills": "TECHNICAL SKILLS",
         "skills": [
             ("Frontend:", "React 19, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Framer Motion, GSAP"),
-            ("Backend:", "Node.js, Java, PHP, Firebase, Supabase, PostgreSQL, Cloudflare Workers"),
+            ("Backend:", "Node.js, Java, PHP, Firebase, Supabase, PostgreSQL, Redis, Cloudflare Workers"),
             ("Mobile:", "Capacitor (Android), PWA"),
             ("Tools:", "Git/GitHub, VS Code, Vite, Claude Code, MCPs, Playwright, Figma, Cloudflare Pages"),
         ],
+        "s_exp": "EXPERIENCE",
+        "exp": [
+            ("Full Stack Developer – Harmonify", "Feb 2026 – Present", "React 19, TS, Supabase, Node.js, Redis, PHP, Capacitor, Tailwind",
+             "SaaS management platform for aesthetics, health, and wellness clinics, in testing with its first users. Team project with online scheduling, digital intake forms, finances, inventory, and an Android app. I built the WhatsApp reminder service (Node.js, BullMQ/Redis queue, card and PIX payments) and work on scheduling, intake forms, and public booking.",
+             "harmonify.com.br"),
+            ("Full Stack Developer (Freelance) – PicaWood (Guarim Madeiras)", "Apr 2026 – Present", "React 19, TS, Supabase, Tailwind, Playwright",
+             "E-commerce store for a real client. Catalog, filters, and cart; admin panel with font and theme management; three languages (PT/EN/ES); E2E tests with Playwright; store published.",
+             "picawood.com.br"),
+        ],
         "s_proj": "PROJECTS",
         "projects": [
-            ("Harmonify", "React 19, TS, Supabase, Node.js, PHP, Capacitor, Tailwind",
-             "SaaS management platform for aesthetics, health, and wellness clinics. Team project with online scheduling, digital intake forms, finances, inventory, and an Android app. I built the WhatsApp reminder service (Node.js, BullMQ/Redis queue, credit top-ups via PIX) and work on scheduling, intake forms, and public booking. — harmonify.com.br"),
-            ("PicaWood (Guarim Madeiras)", "React 19, TS, Supabase, Tailwind, Playwright",
-             "E-commerce store for a real client. Catalog, filters, and cart; admin panel with font and theme management; three languages (PT/EN/ES); E2E tests with Playwright and production deployment. — picawood.com.br"),
             ("Ilhas de Coerência", "React 19, TS, Firebase, PWA, Tailwind",
-             "Installable app (PWA) for a real client: weekly practice schedule for a group of therapists. Google sign-in, role-based permissions enforced server-side (Firebase), and automatic generation of the weekly schedule image for social media. In the final stage before launch."),
+             "Installable app (PWA) for a real client: weekly practice schedule for a group of therapists. Google sign-in, role-based permissions enforced server-side (Firebase), and automatic generation of the weekly schedule image for social media. In the final stage before launch.", None),
             ("FernanDev (Portfolio)", "React 19, Vite, Framer Motion, Supabase",
-             "Bilingual (PT/EN) personal portfolio with a Supabase contact form, deployed on Cloudflare. — fernandev.com.br"),
+             "Bilingual (PT/EN) personal portfolio with a Supabase contact form, deployed on Cloudflare.", "fernandev.com.br"),
         ],
         "s_edu": "EDUCATION",
         "edu": [
@@ -113,9 +123,36 @@ def build(lang, out):
     c.drawString(L, y, d["name"]); y -= 18
     c.setFillColor(BLUE); c.setFont("Helvetica", 11.5)
     c.drawString(L, y, d["role"]); y -= 17
-    c.setFillColor(GRAY); c.setFont("Helvetica", 8.2)
-    c.drawString(L, y, d["contact1"]); y -= 11
-    c.drawString(L, y, d["contact2"]); y -= 9
+    def link(x, yy, text, url, font="Helvetica", size=8.2, color=GRAY, right=False):
+        w = c.stringWidth(text, font, size)
+        if right:
+            x -= w
+        c.setFillColor(color); c.setFont(font, size); c.drawString(x, yy, text)
+        if url:
+            c.linkURL(url, (x, yy - 2, x + w, yy + size), relative=0, thickness=0)
+        return x + w
+
+    def url_for(part):
+        p = part.strip()
+        if "@" in p:
+            return "mailto:" + p
+        if p.startswith(("github.com", "linkedin.com", "fernandev.com.br")):
+            return "https://" + p
+        digits = "".join(ch for ch in p if ch.isdigit())
+        if len(digits) >= 10:
+            return "tel:+" + (digits if digits.startswith("55") else "55" + digits)
+        return None
+
+    def contact_line(text, yy):
+        x = L
+        parts = text.split("  |  ")
+        for i, part in enumerate(parts):
+            x = link(x, yy, part, url_for(part))
+            if i < len(parts) - 1:
+                x = link(x, yy, "  |  ", None)
+
+    contact_line(d["contact1"], y); y -= 11
+    contact_line(d["contact2"], y); y -= 9
     c.setStrokeColor(BLUE); c.setLineWidth(1.6); c.line(L, y, R, y); y -= 15
 
     def section(title):
@@ -144,9 +181,25 @@ def build(lang, out):
         y -= 13
 
 
+    section(d["s_exp"])
+    for role, date, tech, desc, url in d["exp"]:
+        c.setFillColor(DARK); c.setFont("Helvetica-Bold", 8.8); c.drawString(IND, y, role)
+        c.setFillColor(GRAY); c.setFont("Helvetica", 8.2); c.drawRightString(R, y, date)
+        y -= 11
+        c.setFillColor(BLUE); c.setFont("Helvetica", 7.8); c.drawString(IND + 8, y, tech)
+        if url:
+            link(R, y, url, "https://" + url, size=7.8, color=BLUE, right=True)
+        y -= 11
+        para(desc, IND + 8, size=8.2, color=GRAY, lead=10.8)
+        y -= 2.5
+
     section(d["s_proj"])
-    for name, tech, desc in d["projects"]:
+    for name, tech, desc, url in d["projects"]:
         c.setFillColor(DARK); c.setFont("Helvetica-Bold", 8.8); c.drawString(IND, y, name)
+        if url:
+            x = IND + c.stringWidth(name, "Helvetica-Bold", 8.8)
+            x = link(x, y, "  ·  ", None, size=7.8, color=GRAY)
+            link(x, y, url, "https://" + url, size=7.8, color=BLUE)
         c.setFillColor(BLUE); c.setFont("Helvetica", 7.8); c.drawRightString(R, y, tech)
         y -= 11
         para(desc, IND + 8, size=8.2, color=GRAY, lead=10.8)
