@@ -6,7 +6,7 @@
   "about": {
     "title": "About Me",
     "subtitle": "My journey in technology",
-    "description": "Junior Full Stack Developer with a Computer Science degree from Estácio de Sá University. I work with React, TypeScript, Node.js, Supabase and PostgreSQL on projects that are live, from a SaaS for clinics to an e-commerce store. I studied in Vancouver, Canada, and completed Mach1's intensive Full Stack program (810h).",
+    "description": "Junior Full Stack Developer with a Computer Science degree from Estácio de Sá University. I work with React, TypeScript, Node.js, Supabase and PostgreSQL on real projects, from a SaaS in testing with its first users to a published e-commerce store. I studied in Vancouver, Canada, and completed Mach1's intensive Full Stack program (810h).",
     "location": "Campo Grande, MS",
     "education": "B.S. in Computer Science",
     "languages": "Portuguese and fluent English",
@@ -17,7 +17,7 @@
       },
       "2017b": {
         "title": "Environmental Engineering",
-        "desc": "Started at UFMS — analytical foundation and problem-solving"
+        "desc": "UFMS, Apr 2017 to Jan 2021. Program not completed."
       },
       "2022": {
         "title": "Computer Science",
@@ -171,7 +171,7 @@
   },
   "case_harmonify": {
     "back": "Back to projects",
-    "lead": "A management system for aesthetics, health and wellness clinics, built as a team and live at harmonify.com.br.",
+    "lead": "A management system for aesthetics, health and wellness clinics, built as a team and in testing with its first users.",
     "visit": "Open Harmonify",
     "facts": [
       {
@@ -184,7 +184,7 @@
       },
       {
         "label": "Contribution",
-        "value": "440+ commits"
+        "value": "Project co-creator"
       }
     ],
     "problem_title": "The problem",
@@ -206,10 +206,14 @@
       {
         "title": "Commissions and staff",
         "text": "Commission closing with history and undo, staff invitations, and a screen where each professional sees their own commissions."
+      },
+      {
+        "title": "Payments with Mercado Pago",
+        "text": "I helped integrate card and PIX payments, from creating the charge to confirming payment through the API."
       }
     ],
     "hard_title": "The hard part: WhatsApp reminders",
-    "hard_intro": "The day before an appointment, the patient gets a message with buttons to confirm, reschedule or cancel, and the answer updates the schedule. It sounds simple, but it depends on an external service that can fail, and every message uses up the clinic's credits.",
+    "hard_intro": "The day before an appointment, the patient gets a message with buttons to confirm, reschedule or cancel, and the answer updates the schedule. It sounds simple, but it depends on an external service that can fail.",
     "hard": [
       {
         "title": "A separate service with a queue",
@@ -226,10 +230,6 @@
       {
         "title": "Consent and an easy way out",
         "text": "Patients opt in to messages and can stop them at any time, in line with LGPD, Brazil's data protection law."
-      },
-      {
-        "title": "Card and PIX payments",
-        "text": "Clinics pay for their messages by card or PIX, Brazil's instant payment system."
       }
     ],
     "next_title": "After the migration",

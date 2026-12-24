@@ -6,7 +6,7 @@
   "about": {
     "title": "Sobre Mim",
     "subtitle": "Minha jornada na tecnologia",
-    "description": "Desenvolvedor Full Stack Júnior, formado em Ciência da Computação pela Estácio de Sá. Trabalho com React, TypeScript, Node.js, Supabase e PostgreSQL em projetos que estão no ar, de um SaaS para clínicas a um e-commerce. Estudei em Vancouver, no Canadá, e fiz a formação intensiva Full Stack da Mach1 (810h).",
+    "description": "Desenvolvedor Full Stack Júnior, formado em Ciência da Computação pela Estácio de Sá. Trabalho com React, TypeScript, Node.js, Supabase e PostgreSQL em projetos reais, de um SaaS em testes com os primeiros usuários a um e-commerce já publicado. Estudei em Vancouver, no Canadá, e fiz a formação intensiva Full Stack da Mach1 (810h).",
     "location": "Campo Grande, MS",
     "education": "Formado em Ciência da Computação",
     "languages": "Português e inglês fluente",
@@ -17,7 +17,7 @@
       },
       "2017b": {
         "title": "Engenharia Ambiental",
-        "desc": "Início na UFMS — base analítica e resolução de problemas"
+        "desc": "UFMS, abr/2017 a jan/2021. Curso não concluído."
       },
       "2022": {
         "title": "Ciência da Computação",
@@ -171,7 +171,7 @@
   },
   "case_harmonify": {
     "back": "Voltar aos projetos",
-    "lead": "Um sistema de gestão para clínicas de estética, saúde e bem-estar, feito em equipe e no ar em harmonify.com.br.",
+    "lead": "Um sistema de gestão para clínicas de estética, saúde e bem-estar, feito em equipe e em testes com os primeiros usuários.",
     "visit": "Abrir o Harmonify",
     "facts": [
       {
@@ -184,7 +184,7 @@
       },
       {
         "label": "Contribuição",
-        "value": "Mais de 440 commits"
+        "value": "Coautor do projeto"
       }
     ],
     "problem_title": "O problema",
@@ -206,10 +206,14 @@
       {
         "title": "Comissões e equipe",
         "text": "Fechamento de comissões com histórico e opção de desfazer, convites de equipe e uma tela para cada profissional ver as próprias comissões."
+      },
+      {
+        "title": "Pagamentos com Mercado Pago",
+        "text": "Participei da integração por cartão e PIX, da geração da cobrança à confirmação pela API."
       }
     ],
     "hard_title": "A parte difícil: lembretes por WhatsApp",
-    "hard_intro": "Um dia antes da consulta, o paciente recebe uma mensagem com botões para confirmar, remarcar ou cancelar, e a resposta atualiza a agenda. Parece simples, mas depende de um serviço externo que pode falhar, e cada envio consome crédito da clínica.",
+    "hard_intro": "Um dia antes da consulta, o paciente recebe uma mensagem com botões para confirmar, remarcar ou cancelar, e a resposta atualiza a agenda. Parece simples, mas depende de um serviço externo que pode falhar.",
     "hard": [
       {
         "title": "Um serviço separado, com fila",
@@ -226,10 +230,6 @@
       {
         "title": "Consentimento e saída fácil",
         "text": "O paciente autoriza as mensagens e pode parar de receber quando quiser, como pede a LGPD."
-      },
-      {
-        "title": "Pagamentos por cartão e PIX",
-        "text": "A clínica paga os envios de mensagens por cartão ou PIX."
       }
     ],
     "next_title": "Depois da migração",

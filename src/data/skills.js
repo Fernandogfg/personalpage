@@ -11,8 +11,10 @@ export const skills = {
   backend: [
     { name: 'Node.js', projects: [1] },
     { name: 'PHP', projects: [1] },
+    { name: 'SQL', projects: [1, 2] },
     { name: 'PostgreSQL', projects: [1, 2, 3] },
     { name: 'Supabase', projects: [1, 2, 3] },
+    { name: 'Redis', projects: [1] },
     { name: 'Firebase', projects: [7] },
     { name: 'Java', projects: [] },
   ],
