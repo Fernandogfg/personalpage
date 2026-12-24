@@ -5,6 +5,7 @@ import styles from './ProjectCard.module.css';
 
 export default function ProjectCard({ project, delay = 0 }) {
   const { t, i18n } = useTranslation();
+  const title = (i18n.language === 'en' && project.titleEn) || project.title;
   const desc = i18n.language === 'en' ? project.descriptionEn : project.description;
 
   return (
@@ -19,7 +20,7 @@ export default function ProjectCard({ project, delay = 0 }) {
     >
       <div className={styles.imageArea}>
         {project.image ? (
-          <img src={project.image} alt={project.title} loading="lazy" />
+          <img src={project.image} alt={title} loading="lazy" />
         ) : (
           <div
             className={styles.placeholder}
@@ -32,7 +33,7 @@ export default function ProjectCard({ project, delay = 0 }) {
         )}
       </div>
       <div className={styles.content}>
-        <h3 className={styles.title}>{project.title}</h3>
+        <h3 className={styles.title}>{title}</h3>
         <p className={styles.description}>{desc}</p>
         <div className={styles.tags}>
           {project.tags.map((tag) => (
