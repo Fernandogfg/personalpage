@@ -58,7 +58,7 @@ export const projects = [
     titleEn: 'Landing page for a psychotherapist',
     description: 'Landing page one-page bilíngue (PT/EN) para psicoterapeuta transpessoal e vibracional / mestre de Reiki. Inclui painel administrativo com gerador de certificados de cursos e integração com WhatsApp.',
     descriptionEn: 'Bilingual (PT/EN) one-page landing site for a transpersonal and vibrational psychotherapist / Reiki master. Includes an admin panel with a course-certificate generator and WhatsApp integration.',
-    image: '/projects/rosemary.webp',
+    image: '/projects/landing-psicoterapeuta.webp',
     tags: ['HTML5', 'CSS3', 'JavaScript', 'i18n PT/EN', 'Cloudflare'],
     category: 'frontend',
     github: null,
